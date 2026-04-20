@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopZone - Premium Online Shopping</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hover-scale { transition: all 0.2s ease; }
+        .hover-scale:hover { transform: scale(1.02); }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .cart-item-remove { transition: all 0.2s; }
+        .cart-item-remove:hover { transform: scale(1.1); color: #dc2626 !important; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Navigation -->
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="text-2xl font-bold text-blue-600 hover:text-blue-700 flex items-center">
+                        <i class="fas fa-store mr-2"></i>
+                        ShopZone
+                    </a>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-2xl mx-8">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Search ShopZone..." 
+                            class="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm"
+                        >
+                        <div class="absolute left-4 top-3.5 text-gray-400">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Navigation -->
+                <div class="flex items-center space-x-6">
+                    <!-- Cart -->
+                    <div class="relative">
+                        <button id="cartBtn" class="relative p-2 text-gray-700 hover:text-blue-600 hover-scale">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-6 w-6 flex items-center justify-center text-sm">0</span>
+                        </button>
+                    </div>
+                    
+                    <!-- Account -->
+                    <div class="relative">
+                        <button id="accountBtn" class="flex items-center space-x-2 p-2 text-gray-700 hover:text-blue-600 hover-scale">
+                            <i class="fas fa-user text-xl"></i>
+                            <span class="font-medium">Account</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar -->
+    <div id="cartSidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 h-full flex flex-col">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-900">Shopping Cart</h2>
+                <button id="closeCart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="cartItems" class="flex-1 overflow-y-auto mb-6 space-y-4">
+                <!-- Cart items will be populated here -->
+            </div>
+            
+            <div class="border-t pt-6 space-y-4">
+                <div class="flex justify-between text-xl font-bold">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors fade-in">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Hero Section -->
+        <section class="mb-12">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-8 text-white relative overflow-hidden">
+                <div class="absolute top-4 right-4 text-sm opacity-90">🏆 Best Prices Guaranteed</div>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h1 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">
+                            Everything You Need<br>
+                            <span class="text-blue-200">At Unbeatable Prices</span>
+                        </h1>
+                        <p class="text-xl mb-8 opacity-90">Free shipping on orders over $50 • 30-day returns</p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#products" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all hover-scale">Shop Now</a>
+                            <a href="#" class="border border-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-all hover-scale">Today's Deals</a>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Shopping" class="rounded-2xl shadow-2xl w-full h-64 object-cover">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8">Shop by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all hover-scale border">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop text-2xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-center mb-2">Electronics</h3>
+                    <p class="text-sm text-gray-600 text-center">Laptops, Phones & More</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all hover-scale border">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tshirt text-2xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-center mb-2">Fashion</h3>
+                    <p class="text-sm text-gray-600 text-center">Clothing & Accessories</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all hover-scale border">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-home text-2xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-center mb-2">Home & Garden</h3>
+                    <p class="text-sm text-gray-600 text-center">Furniture & Decor</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all hover-scale border">
+                    <div class="w-16 h-16 bg-orange-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dumbbell text-2xl text-orange-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-center mb-2">Sports</h3>
+                    <p class="text-sm text-gray-600 text-center">Fitness Equipment</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all hover-scale border">
+                    <div class="w-16 h-16 bg-red-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gamepad text-2xl text-red-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-center mb-2">Gaming</h3>
+                    <p class="text-sm text-gray-600 text-center">Consoles & Games</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all hover-scale border">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book text-2xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-center mb-2">Books</h3>
+                    <p class="text-sm text-gray-600 text-center">Best Sellers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="products">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold text-gray-900">Featured Products</h2>
+                <a href="#" class="text-blue-600 hover:text-blue-700 font-semibold flex items-center">
+                    See All <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+            
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <i class="fas fa-store text-2xl text-blue-400 mr-3"></i>
+                        <span class="text-2xl font-bold">ShopZone</span>
+                    </div>
+                    <p class="text-gray-400 mb-6">Your trusted online shopping destination for quality products at unbeatable prices.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-600 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Customer Service</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Track Order</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Company</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Make Money With Us</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Sell on ShopZone</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Become Affiliate</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Advertise</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ShopZone. All rights reserved. | Made with ❤️ for amazing shopping experience</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "Wireless Bluetooth Headphones",
+                price: 79.99,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.7,
+                reviews: 1247
+            },
+            {
+                id: 2,
+                name: "4K Smart TV 55-inch",
+                price: 499.99,
+                image: "https://images.unsplash.com/photo-1593928678448-e936d8a5a5b9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.5,
+                reviews: 892
+            },
+            {
+                id: 3,
+                name: "Mechanical Gaming Keyboard",
+                price: 129.99,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.8,
+                reviews: 1563
+            },
+            {
+                id: 4,
+                name: "Wireless Mouse Pro",
+                price: 39.99,
+                image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.6,
+                reviews: 743
+            },
+            {
+                id: 5,
+                name: "Smart Watch Ultra",
+                price: 299.99,
+                image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.4,
+                reviews: 2034
+            },
+            {
+                id: 6,
+                name: "SSD 1TB NVMe",
+                price: 89.99,
+                image: "https://images.unsplash.com/photo-1558618047-3c8c76bbb17e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.9,
+                reviews: 2891
+            },
+            {
+                id: 7,
+                name: "Coffee Maker Premium",
+                price: 149.99,
+                image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.7,
+                reviews: 1678
+            },
+            {
+                id: 8,
+                name: "Bluetooth Speaker",
+                price: 59.99,
+                image: "https://images.unsplash.com/photo-1624460686366-2f7e282a6cf5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80",
+                rating: 4.6,
+                reviews: 945
+            }
+        ];
+
+        // Shopping Cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // DOM Elements
+        const cartBtn = document.getElementById('cartBtn');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const closeCart = document.getElementById('closeCart');
+        const overlay = document.getElementById('overlay');
+        const cartCount = document.getElementById('cartCount');
+       
